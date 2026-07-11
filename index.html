@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Hub – Centralized University Platform</title>
+  <meta name="description" content="All-in-one portal for university students offering scholarships, internships, courses, bus transport schedules, resume builders, and college events.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js for Dashboards -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- LOADING ANIMATION -->
+  <div id="loader-wrapper">
+    <div class="loader"></div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#" class="logo-container" id="logo-link">
+        <i class="fa-solid fa-graduation-cap logo-icon"></i>
+        <span class="logo-text">Student<span class="logo-accent">Hub</span></span>
+      </a>
+      
+      <!-- Desktop Navbar -->
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="#home" class="nav-link active" data-target="home"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="#courses" class="nav-link" data-target="courses"><i class="fa-solid fa-book-open"></i> Courses</a></li>
+          <li><a href="#scholarships" class="nav-link" data-target="scholarships"><i class="fa-solid fa-award"></i> Scholarships</a></li>
+          <li><a href="#events" class="nav-link" data-target="events"><i class="fa-solid fa-calendar-days"></i> Events</a></li>
+          <li><a href="#jobs" class="nav-link" data-target="jobs"><i class="fa-solid fa-briefcase"></i> Jobs</a></li>
+          <li><a href="#internships" class="nav-link" data-target="internships"><i class="fa-solid fa-laptop-code"></i> Internships</a></li>
+          <li><a href="#resume" class="nav-link" data-target="resume"><i class="fa-solid fa-file-invoice"></i> Resume</a></li>
+          <li class="auth-required student-only"><a href="#dashboard" class="nav-link" data-target="dashboard"><i class="fa-solid fa-user-gear"></i> Dashboard</a></li>
+          <li class="auth-required admin-only hidden"><a href="#admin" class="nav-link" data-target="admin"><i class="fa-solid fa-toolbox"></i> Admin</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Panel (District selector, notification, theme toggle, and login buttons) -->
+      <div class="header-actions">
+        <!-- District Dropdown Selector -->
+        <div class="district-selector-wrapper">
+          <i class="fa-solid fa-map-location-dot select-icon"></i>
+          <select id="district-selector" class="district-dropdown">
+            <option value="All">All Districts (TN)</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Coimbatore">Coimbatore</option>
+            <option value="Madurai">Madurai</option>
+            <option value="Trichy">Trichy</option>
+            <option value="Salem">Salem</option>
+            <option value="Erode">Erode</option>
+            <option value="Tirunelveli">Tirunelveli</option>
+            <option value="Vellore">Vellore</option>
+            <option value="Thanjavur">Thanjavur</option>
+          </select>
+        </div>
+
+        <!-- Notification Bell -->
+        <div class="notification-bell-container auth-required hidden" id="notification-trigger">
+          <i class="fa-solid fa-bell bell-icon"></i>
+          <span class="notification-badge" id="notification-count">0</span>
+          
+          <!-- Dropdown Notifications Menu -->
+          <div class="notifications-dropdown hidden" id="notifications-menu">
+            <div class="noti-header">
+              <span>Notifications</span>
+              <button class="mark-all-read-btn" id="mark-read-all">Clear All</button>
+            </div>
+            <div class="noti-list" id="notifications-list">
+              <!-- Dynamically populated -->
+              <p class="empty-noti">No new notifications</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon toggle-icon"></i>
+        </button>
+
+        <!-- Auth Button -->
+        <button class="btn-auth-action" id="header-auth-btn">
+          <i class="fa-solid fa-right-to-bracket"></i> Login
+        </button>
+
+        <!-- Mobile Menu Trigger -->
+        <button class="mobile-menu-trigger" id="mobile-trigger" aria-label="Open Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu overlay -->
+  <div class="mobile-menu-overlay hidden" id="mobile-menu">
+    <div class="mobile-menu-content">
+      <div class="mobile-menu-header">
+        <span class="logo-text">Student<span class="logo-accent">Hub</span></span>
+        <button class="mobile-close" id="mobile-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav class="mobile-nav">
+        <ul>
+          <li><a href="#home" class="mobile-nav-link active" data-target="home"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="#courses" class="mobile-nav-link" data-target="courses"><i class="fa-solid fa-book-open"></i> Courses</a></li>
+          <li><a href="#scholarships" class="mobile-nav-link" data-target="scholarships"><i class="fa-solid fa-award"></i> Scholarships</a></li>
+          <li><a href="#events" class="mobile-nav-link" data-target="events"><i class="fa-solid fa-calendar-days"></i> Events</a></li>
+          <li><a href="#jobs" class="mobile-nav-link" data-target="jobs"><i class="fa-solid fa-briefcase"></i> Jobs</a></li>
+          <li><a href="#internships" class="mobile-nav-link" data-target="internships"><i class="fa-solid fa-laptop-code"></i> Internships</a></li>
+          <li><a href="#resume" class="mobile-nav-link" data-target="resume"><i class="fa-solid fa-file-invoice"></i> Resume Builder</a></li>
+          <li class="auth-required student-only"><a href="#dashboard" class="mobile-nav-link" data-target="dashboard"><i class="fa-solid fa-user-gear"></i> Dashboard</a></li>
+          <li class="auth-required admin-only hidden"><a href="#admin" class="mobile-nav-link" data-target="admin"><i class="fa-solid fa-toolbox"></i> Admin Control</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="main-container">
+
+    <!-- HOME VIEW -->
+    <section id="home-view" class="view-section">
+      <!-- Hero Section -->
+      <div class="hero-banner">
+        <!-- Floating Particles -->
+        <div class="hero-particles" id="hero-particles"></div>
+
+        <div class="hero-content" data-reveal="left">
+          <span class="hero-tag">Unified Campus Portal</span>
+          <h1 class="hero-title">Your Gateway to <span class="gradient-text">Academic</span> and Career Excellence</h1>
+          <p class="hero-subtitle">Access scholarships, free courses, internships, district training opportunities, transport schedules, and create professional resumes - all in one unified Student Hub.</p>
+          <div class="hero-cta-group">
+            <button class="btn-primary" onclick="window.location.hash='#courses'">Explore Courses</button>
+            <button class="btn-secondary" onclick="window.location.hash='#resume'">Build Resume</button>
+          </div>
+          <!-- Hero Stats -->
+          <div class="hero-stats-row">
+            <div class="hero-stat">
+              <span class="hero-stat-num" data-count="500">0</span>
+              <span class="hero-stat-label">Scholarships</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num" data-count="200">0</span>
+              <span class="hero-stat-label">Courses</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num" data-count="1000">0</span>
+              <span class="hero-stat-label">Job Listings</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-illustration" data-reveal="right">
+          <div class="glass-orb orb-1"></div>
+          <div class="glass-orb orb-2"></div>
+          <div class="hero-graphic-card glass-card">
+            <div class="card-glow"></div>
+            <div class="card-icon-group">
+              <i class="fa-solid fa-user-graduate"></i>
+              <i class="fa-solid fa-chart-line"></i>
+              <i class="fa-solid fa-rocket"></i>
+            </div>
+            <h3>Recommended Opportunities</h3>
+            <p>Complete your profile to get matches tailored to your engineering department and skills.</p>
+            <div class="profile-strength-bar">
+              <span class="strength-fill" style="width: 75%"></span>
+            </div>
+            <span>Profile Match: 75%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Navigation Cards -->
+      <div class="section-container" data-reveal>
+        <h2 class="section-title">Quick Services</h2>
+        <div class="quick-nav-grid stagger-children">
+          <div class="quick-card glass-card" onclick="window.location.hash='#courses'">
+            <div class="qcard-icon c-blue"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3>Courses</h3>
+            <p>Skill development tracks & certified tracks to level up your resume.</p>
+            <span class="qcard-link">View Courses <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="quick-card glass-card" onclick="window.location.hash='#scholarships'">
+            <div class="qcard-icon c-indigo"><i class="fa-solid fa-piggy-bank"></i></div>
+            <h3>Scholarships</h3>
+            <p>Browse Government and Private scholarship opportunities.</p>
+            <span class="qcard-link">View Schemes <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="quick-card glass-card" onclick="window.location.hash='#events'">
+            <div class="qcard-icon c-purple"><i class="fa-solid fa-calendar-check"></i></div>
+            <h3>College Events</h3>
+            <p>Register for hackathons, technical symposiums, and cultural events.</p>
+            <span class="qcard-link">Browse Events <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="quick-card glass-card" onclick="window.location.hash='#jobs'">
+            <div class="qcard-icon c-teal"><i class="fa-solid fa-briefcase"></i></div>
+            <h3>Jobs</h3>
+            <p>Find district-level full-time jobs, part-time jobs, and placement listings.</p>
+            <span class="qcard-link">Explore Openings <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="quick-card glass-card" onclick="window.location.hash='#internships'">
+            <div class="qcard-icon c-green"><i class="fa-solid fa-laptop-code"></i></div>
+            <h3>Internships</h3>
+            <p>Kickstart your career with internships from trusted local companies.</p>
+            <span class="qcard-link">Find Internships <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="quick-card glass-card" id="transport-quick-card">
+            <div class="qcard-icon c-orange"><i class="fa-solid fa-bus"></i></div>
+            <h3>Transport</h3>
+            <p>Track college bus routes, pickup coordinates, and delay announcements.</p>
+            <span class="qcard-link">Check Timings <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Opportunities Section -->
+      <div class="section-container" data-reveal>
+        <div class="section-header-flex">
+          <h2 class="section-title">Featured Opportunities</h2>
+          <span class="active-district-tag" id="home-district-indicator">District: Tamil Nadu</span>
+        </div>
+        <div class="listings-grid" id="featured-listings">
+          <!-- Populated dynamically via javascript -->
+          <div class="loading-placeholder">
+            <div class="spinner"></div>
+            <p>Fetching opportunities matching your district...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Announcements & Transport Info -->
+      <div class="section-container double-column-container" data-reveal>
+        <div class="column-card glass-card">
+          <div class="col-card-header">
+            <h3><i class="fa-solid fa-bullhorn icon-gap"></i> Latest Announcements</h3>
+          </div>
+          <div class="announcements-timeline" id="home-announcements">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div class="column-card glass-card">
+          <div class="col-card-header">
+            <h3><i class="fa-solid fa-bus-simple icon-gap"></i> Quick Transport Timings</h3>
+          </div>
+          <div class="bus-schedule-list" id="home-bus-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES VIEW -->
+    <section id="courses-view" class="view-section hidden" data-reveal>
+      <div class="page-title-banner">
+        <h2>Upskill Programs & Certifications</h2>
+        <p>Explore free, paid, and skill-based courses to fast-track your university learning curve.</p>
+      </div>
+
+      <div class="filter-search-container glass-card">
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="courses-search" placeholder="Search courses by skill (React, Python...) or provider...">
+        </div>
+        <div class="filter-chips" id="courses-filter-type">
+          <button class="chip active" data-type="All">All Types</button>
+          <button class="chip" data-type="Free">Free</button>
+          <button class="chip" data-type="Skill Development">Skill Development</button>
+          <button class="chip" data-type="Certification">Certification</button>
+        </div>
+      </div>
+
+      <div class="listings-grid" id="courses-listings">
+        <!-- Dynamically populated -->
+      </div>
+    </section>
+
+    <!-- SCHOLARSHIPS VIEW -->
+    <section id="scholarships-view" class="view-section hidden" data-reveal>
+      <div class="page-title-banner">
+        <h2>Government & Private Scholarships</h2>
+        <p>Apply for financial aid schemes, check eligibility criteria, and keep track of application deadlines.</p>
+      </div>
+
+      <div class="filter-search-container glass-card">
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="scholarships-search" placeholder="Search scholarships by provider or eligibility...">
+        </div>
+        <div class="filter-chips" id="scholarships-filter-type">
+          <button class="chip active" data-type="All">All Types</button>
+          <button class="chip" data-type="Government">Government</button>
+          <button class="chip" data-type="Private">Private</button>
+        </div>
+      </div>
+
+      <div class="listings-grid" id="scholarships-listings">
+        <!-- Dynamically populated -->
+      </div>
+    </section>
+
+    <!-- EVENTS VIEW -->
+    <section id="events-view" class="view-section hidden" data-reveal>
+      <div class="page-title-banner">
+        <h2>College Event Hub</h2>
+        <p>Register for hackathons, symposiums, tech workshops, seminars, and cultural festivals hosted across colleges.</p>
+      </div>
+
+      <div class="filter-search-container glass-card">
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="events-search" placeholder="Search events by organizer or topics...">
+        </div>
+        <div class="filter-chips" id="events-filter-type">
+          <button class="chip active" data-type="All">All Events</button>
+          <button class="chip" data-type="Symposium">Symposium</button>
+          <button class="chip" data-type="Hackathon">Hackathon</button>
+          <button class="chip" data-type="Workshop">Workshop</button>
+          <button class="chip" data-type="Cultural">Cultural</button>
+        </div>
+      </div>
+
+      <div class="listings-grid" id="events-listings">
+        <!-- Dynamically populated -->
+      </div>
+    </section>
+
+    <!-- JOBS VIEW -->
+    <section id="jobs-view" class="view-section hidden" data-reveal>
+      <div class="page-title-banner">
+        <h2>Job Openings</h2>
+        <p>Search full-time, part-time, and placement listings near your district.</p>
+      </div>
+
+      <div class="filter-search-container glass-card">
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="jobs-search" placeholder="Search jobs by company, role, or skills required...">
+        </div>
+      </div>
+
+      <div class="listings-grid" id="jobs-listings">
+        <!-- Dynamically populated -->
+      </div>
+    </section>
+
+    <!-- INTERNSHIPS VIEW -->
+    <section id="internships-view" class="view-section hidden" data-reveal>
+      <div class="page-title-banner">
+        <h2>Internship Opportunities</h2>
+        <p>Find internship postings with stipends to gain industry experience before graduation.</p>
+      </div>
+
+      <div class="filter-search-container glass-card">
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="internships-search" placeholder="Search internships by company, duration, or skills...">
+        </div>
+      </div>
+
+      <div class="listings-grid" id="internships-listings">
+        <!-- Dynamically populated -->
+      </div>
+    </section>
+
+    <!-- TRANSPORT VIEW (MODAL TRIGGERED VIA nav/quick link) -->
+    <section id="transport-view" class="view-section hidden" data-reveal>
+      <div class="page-title-banner">
+        <h2>College Transport & Routes</h2>
+        <p>View bus numbers, schedules, stops, driver phone numbers, and transport delay broadcasts.</p>
+      </div>
+
+      <div class="transport-grid">
+        <div class="transport-details-panel glass-card">
+          <h3><i class="fa-solid fa-bus-simple icon-gap"></i> College Bus Fleet Status</h3>
+          <div class="routes-table-container">
+            <table class="data-table" id="transport-routes-table">
+              <thead>
+                <tr>
+                  <th>Bus No</th>
+                  <th>Route Start</th>
+                  <th>Key Stops</th>
+                  <th>Departure</th>
+                  <th>Driver Contact</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="transport-announcements-panel glass-card">
+          <h3><i class="fa-solid fa-circle-exclamation icon-gap"></i> Transport Announcements</h3>
+          <div class="announcements-timeline" id="transport-announcements-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME BUILDER VIEW -->
+    <section id="resume-view" class="view-section hidden" data-reveal>
+      <div class="page-title-banner no-print">
+        <h2>Professional Resume Builder</h2>
+        <p>Fill in your details using our intuitive editor and download a premium ATS-friendly resume as PDF.</p>
+      </div>
+
+      <div class="resume-workspace">
+        <!-- Editor Left -->
+        <div class="resume-editor-pane glass-card no-print">
+          <div class="editor-tabs">
+            <button class="editor-tab active" data-pane="resume-personal">Personal</button>
+            <button class="editor-tab" data-pane="resume-education">Education</button>
+            <button class="editor-tab" data-pane="resume-experience">Experience</button>
+            <button class="editor-tab" data-pane="resume-projects">Projects</button>
+            <button class="editor-tab" data-pane="resume-skills">Skills</button>
+          </div>
+
+          <div class="editor-panes-container">
+            <!-- Personal Info -->
+            <div class="editor-pane active" id="resume-personal">
+              <h3>Personal Information</h3>
+              <div class="form-grid">
+                <div class="form-group col-full">
+                  <label for="res-name">Full Name</label>
+                  <input type="text" id="res-name" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                  <label for="res-title">Professional Title</label>
+                  <input type="text" id="res-title" placeholder="Computer Science Student">
+                </div>
+                <div class="form-group">
+                  <label for="res-email">Email Address</label>
+                  <input type="email" id="res-email" placeholder="johndoe@student.com">
+                </div>
+                <div class="form-group">
+                  <label for="res-phone">Phone Number</label>
+                  <input type="text" id="res-phone" placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                  <label for="res-location">Location (City, State)</label>
+                  <input type="text" id="res-location" placeholder="Chennai, Tamil Nadu">
+                </div>
+                <div class="form-group col-full">
+                  <label for="res-github">GitHub / LinkedIn Links</label>
+                  <input type="text" id="res-links" placeholder="linkedin.com/in/johndoe | github.com/johndoe">
+                </div>
+                <div class="form-group col-full">
+                  <label for="res-summary">Professional Summary</label>
+                  <textarea id="res-summary" rows="4" placeholder="Passionate engineering student with analytical skills and hands-on project experience..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Education -->
+            <div class="editor-pane" id="resume-education">
+              <h3>Education History</h3>
+              <div id="education-entries">
+                <div class="entry-card shadow-sm">
+                  <div class="form-grid">
+                    <div class="form-group col-full">
+                      <label>Degree & Major</label>
+                      <input type="text" class="edu-degree" placeholder="B.E. Computer Science & Engineering">
+                    </div>
+                    <div class="form-group">
+                      <label>Institution / College</label>
+                      <input type="text" class="edu-school" placeholder="Anna University Campus">
+                    </div>
+                    <div class="form-group">
+                      <label>Year / Duration</label>
+                      <input type="text" class="edu-duration" placeholder="2023 - 2027">
+                    </div>
+                    <div class="form-group">
+                      <label>GPA / Percentage</label>
+                      <input type="text" class="edu-gpa" placeholder="CGPA: 8.9 / 10">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="btn-add-entry" id="add-education-btn"><i class="fa-solid fa-plus"></i> Add Education</button>
+            </div>
+
+            <!-- Experience -->
+            <div class="editor-pane" id="resume-experience">
+              <h3>Work Experience / Internships</h3>
+              <div id="experience-entries">
+                <!-- Starts empty or with a default entry -->
+              </div>
+              <button class="btn-add-entry" id="add-experience-btn"><i class="fa-solid fa-plus"></i> Add Experience</button>
+            </div>
+
+            <!-- Projects -->
+            <div class="editor-pane" id="resume-projects">
+              <h3>Academic Projects</h3>
+              <div id="project-entries">
+                <!-- Dynamic -->
+              </div>
+              <button class="btn-add-entry" id="add-project-btn"><i class="fa-solid fa-plus"></i> Add Project</button>
+            </div>
+
+            <!-- Skills -->
+            <div class="editor-pane" id="resume-skills">
+              <h3>Skills & Tools</h3>
+              <div class="form-group col-full">
+                <label for="res-skills-list">Skills (Comma-separated)</label>
+                <input type="text" id="res-skills-list" placeholder="React, Node.js, HTML5, CSS3, Python, Figma, SQL">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview Right -->
+        <div class="resume-preview-pane glass-card">
+          <div class="preview-header no-print">
+            <h3>Live Preview</h3>
+            <div class="template-selector">
+              <label>Theme Color: </label>
+              <input type="color" id="resume-theme-color" value="#0f52ba">
+              <button class="btn-primary" id="download-resume-btn"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+            </div>
+          </div>
+          
+          <!-- Actual Printable Document -->
+          <div id="resume-print-document" class="printable-resume">
+            <div class="res-doc-header" id="res-doc-header-border" style="border-left: 6px solid #0f52ba;">
+              <h2 id="prev-name">John Doe</h2>
+              <h4 id="prev-title">Your Professional Title</h4>
+              <div class="res-doc-contact">
+                <span id="prev-email"><i class="fa-solid fa-envelope"></i> email@student.com</span>
+                <span id="prev-phone"><i class="fa-solid fa-phone"></i> +91 98765 43210</span>
+                <span id="prev-location"><i class="fa-solid fa-location-dot"></i> Chennai, TN</span>
+                <span id="prev-links"><i class="fa-solid fa-link"></i> github.com/johndoe</span>
+              </div>
+            </div>
+            
+            <div class="res-doc-body">
+              <!-- Summary -->
+              <div class="res-doc-section" id="res-section-summary">
+                <h3 class="res-section-title" style="color: #0f52ba;">Professional Summary</h3>
+                <p id="prev-summary">Write a brief outline of your academic goals, projects, or work history.</p>
+              </div>
+
+              <!-- Education -->
+              <div class="res-doc-section">
+                <h3 class="res-section-title" style="color: #0f52ba;">Education</h3>
+                <div id="prev-education-list">
+                  <!-- Injected -->
+                </div>
+              </div>
+
+              <!-- Experience -->
+              <div class="res-doc-section" id="res-section-experience" style="display:none;">
+                <h3 class="res-section-title" style="color: #0f52ba;">Work Experience</h3>
+                <div id="prev-experience-list">
+                  <!-- Injected -->
+                </div>
+              </div>
+
+              <!-- Projects -->
+              <div class="res-doc-section" id="res-section-projects" style="display:none;">
+                <h3 class="res-section-title" style="color: #0f52ba;">Projects</h3>
+                <div id="prev-projects-list">
+                  <!-- Injected -->
+                </div>
+              </div>
+
+              <!-- Skills -->
+              <div class="res-doc-section" id="res-section-skills">
+                <h3 class="res-section-title" style="color: #0f52ba;">Skills & Expertise</h3>
+                <div id="prev-skills-list" class="prev-skills-flex">
+                  <!-- Injected -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT DASHBOARD -->
+    <section id="dashboard-view" class="view-section hidden" data-reveal>
+      <div class="dashboard-grid">
+        <!-- Sidebar Profile Profile Strength -->
+        <div class="dashboard-sidebar glass-card">
+          <div class="profile-avatar-container">
+            <div class="profile-avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <h3 id="dash-student-name">Student Name</h3>
+            <p id="dash-student-email">student@college.edu</p>
+          </div>
+          
+          <div class="profile-strength-card">
+            <h4>Profile Completeness</h4>
+            <div class="progress-container">
+              <div class="progress-bar-fill" id="dash-profile-strength-fill" style="width: 25%"></div>
+            </div>
+            <p id="dash-profile-strength-text">25% Complete</p>
+          </div>
+
+          <div class="profile-edit-form">
+            <h3>Academic Information</h3>
+            <form id="dashboard-profile-form">
+              <div class="form-group">
+                <label>Department / Branch</label>
+                <input type="text" id="dash-dept" placeholder="E.g., CSE">
+              </div>
+              <div class="form-group">
+                <label>Year of Study</label>
+                <select id="dash-year">
+                  <option value="">Select Year</option>
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                  <option value="4th Year">4th Year</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Current District (TN)</label>
+                <select id="dash-district">
+                  <option value="">Select District</option>
+                  <option value="Chennai">Chennai</option>
+                  <option value="Coimbatore">Coimbatore</option>
+                  <option value="Madurai">Madurai</option>
+                  <option value="Trichy">Trichy</option>
+                  <option value="Salem">Salem</option>
+                  <option value="Erode">Erode</option>
+                  <option value="Tirunelveli">Tirunelveli</option>
+                  <option value="Vellore">Vellore</option>
+                  <option value="Thanjavur">Thanjavur</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Skills (comma separated)</label>
+                <input type="text" id="dash-skills" placeholder="HTML, CSS, JavaScript">
+              </div>
+              <div class="form-group">
+                <label>Brief Bio</label>
+                <textarea id="dash-bio" rows="3" placeholder="Tell companies about yourself"></textarea>
+              </div>
+              <button type="submit" class="btn-primary col-full"><i class="fa-solid fa-save"></i> Save Profile</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Dashboard Central Panel -->
+        <div class="dashboard-main-content">
+          <!-- Counter metrics cards -->
+          <div class="metrics-row">
+            <div class="metric-card glass-card">
+              <i class="fa-solid fa-briefcase"></i>
+              <div>
+                <h4 id="dash-count-applications">0</h4>
+                <p>Applications</p>
+              </div>
+            </div>
+            <div class="metric-card glass-card">
+              <i class="fa-solid fa-bookmark"></i>
+              <div>
+                <h4 id="dash-count-saved">0</h4>
+                <p>Saved Items</p>
+              </div>
+            </div>
+            <div class="metric-card glass-card">
+              <i class="fa-solid fa-bell"></i>
+              <div>
+                <h4 id="dash-count-notifications">0</h4>
+                <p>Alerts</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs (Applications / Saved Items) -->
+          <div class="dashboard-tabs-card glass-card">
+            <div class="dashboard-tabs">
+              <button class="dash-tab active" data-tab="dash-applications">My Registrations & Applications</button>
+              <button class="dash-tab" data-tab="dash-bookmarks">Bookmarks & Saved Offers</button>
+            </div>
+            
+            <div class="dash-panes-container">
+              <!-- Applications List -->
+              <div class="dash-pane active" id="dash-applications">
+                <div class="applications-table-wrapper">
+                  <table class="data-table" id="student-applications-table">
+                    <thead>
+                      <tr>
+                        <th>Opportunity</th>
+                        <th>Type</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- Injected via JS -->
+                      <tr><td colspan="4" class="text-center">No applications logged yet</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Bookmarked Items List -->
+              <div class="dash-pane" id="dash-bookmarks">
+                <div class="saved-items-grid" id="student-saved-list">
+                  <!-- Injected dynamically -->
+                  <p class="text-center w-full pad-lg">No bookmarked opportunities yet</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Skill matching recommendations -->
+          <div class="dashboard-tabs-card glass-card">
+            <h3>Recommended Just For You</h3>
+            <p class="muted-text">Opportunities matching your department and skill profiles:</p>
+            <div class="listings-grid mt-sm" id="dash-personalized-recommendations">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="admin-view" class="view-section hidden" data-reveal>
+      <div class="admin-grid">
+        <!-- Sidebar controls -->
+        <div class="admin-sidebar glass-card">
+          <div class="admin-brand">
+            <i class="fa-solid fa-user-shield"></i>
+            <h3>Admin Portal</h3>
+          </div>
+          <ul class="admin-sidebar-menu">
+            <li><button class="admin-menu-btn active" data-view="admin-metrics"><i class="fa-solid fa-chart-simple"></i> Analytics</button></li>
+            <li><button class="admin-menu-btn" data-view="admin-students"><i class="fa-solid fa-users"></i> Students</button></li>
+            <li><button class="admin-menu-btn" data-view="admin-courses"><i class="fa-solid fa-graduation-cap"></i> Courses</button></li>
+            <li><button class="admin-menu-btn" data-view="admin-scholarships"><i class="fa-solid fa-piggy-bank"></i> Scholarships</button></li>
+            <li><button class="admin-menu-btn" data-view="admin-jobs"><i class="fa-solid fa-briefcase"></i> Jobs</button></li>
+            <li><button class="admin-menu-btn" data-view="admin-internships"><i class="fa-solid fa-laptop-code"></i> Internships</button></li>
+            <li><button class="admin-menu-btn" data-view="admin-events"><i class="fa-solid fa-calendar-days"></i> Events</button></li>
+            <li><button class="admin-menu-btn" data-view="admin-announcements"><i class="fa-solid fa-bullhorn"></i> Send Broadcast</button></li>
+          </ul>
+        </div>
+
+        <!-- Main workspace -->
+        <div class="admin-workspace-content">
+          
+          <!-- Admin View: Metrics -->
+          <div class="admin-sub-view active" id="admin-metrics">
+            <div class="metrics-row" id="admin-counters">
+              <!-- Counters injected -->
+            </div>
+            
+            <div class="charts-row">
+              <div class="chart-card glass-card">
+                <h3>Students Distribution by District</h3>
+                <canvas id="districtChart"></canvas>
+              </div>
+              <div class="chart-card glass-card">
+                <h3>Students Skill Distribution</h3>
+                <canvas id="skillsChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin View: Students Management -->
+          <div class="admin-sub-view" id="admin-students">
+            <div class="admin-view-header">
+              <h3>Student Enrollments</h3>
+            </div>
+            <div class="table-card glass-card">
+              <table class="data-table" id="admin-students-table">
+                <thead>
+                  <tr>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Dept & Year</th>
+                    <th>District</th>
+                    <th>Skills</th>
+                    <th>Applications</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin View: Courses Management -->
+          <div class="admin-sub-view" id="admin-courses">
+            <div class="admin-view-header">
+              <h3>Manage Course Directory</h3>
+              <button class="btn-primary" onclick="openCRUDModal('course')"><i class="fa-solid fa-plus"></i> Add New Course</button>
+            </div>
+            <div class="table-card glass-card">
+              <table class="data-table" id="admin-courses-table">
+                <thead>
+                  <tr>
+                    <th>Course Title</th>
+                    <th>Provider</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                    <th>Duration</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin View: Scholarships Management -->
+          <div class="admin-sub-view" id="admin-scholarships">
+            <div class="admin-view-header">
+              <h3>Manage Scholarships</h3>
+              <button class="btn-primary" onclick="openCRUDModal('scholarship')"><i class="fa-solid fa-plus"></i> Add Scholarship</button>
+            </div>
+            <div class="table-card glass-card">
+              <table class="data-table" id="admin-scholarships-table">
+                <thead>
+                  <tr>
+                    <th>Scholarship Name</th>
+                    <th>Provider</th>
+                    <th>Funding Type</th>
+                    <th>District</th>
+                    <th>Deadline</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin View: Jobs Management -->
+          <div class="admin-sub-view" id="admin-jobs">
+            <div class="admin-view-header">
+              <h3>Manage Job Postings</h3>
+              <button class="btn-primary" onclick="openCRUDModal('job')"><i class="fa-solid fa-plus"></i> Add Job Offer</button>
+            </div>
+            <div class="table-card glass-card">
+              <table class="data-table" id="admin-jobs-table">
+                <thead>
+                  <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Job Type</th>
+                    <th>District</th>
+                    <th>Salary</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin View: Internships Management -->
+          <div class="admin-sub-view" id="admin-internships">
+            <div class="admin-view-header">
+              <h3>Manage Internship Openings</h3>
+              <button class="btn-primary" onclick="openCRUDModal('internship')"><i class="fa-solid fa-plus"></i> Add Internship</button>
+            </div>
+            <div class="table-card glass-card">
+              <table class="data-table" id="admin-internships-table">
+                <thead>
+                  <tr>
+                    <th>Internship Title</th>
+                    <th>Company</th>
+                    <th>Duration</th>
+                    <th>District</th>
+                    <th>Stipend</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin View: Events Management -->
+          <div class="admin-sub-view" id="admin-events">
+            <div class="admin-view-header">
+              <h3>Manage College Events</h3>
+              <button class="btn-primary" onclick="openCRUDModal('event')"><i class="fa-solid fa-plus"></i> Create New Event</button>
+            </div>
+            <div class="table-card glass-card">
+              <table class="data-table" id="admin-events-table">
+                <thead>
+                  <tr>
+                    <th>Event Title</th>
+                    <th>Organizer</th>
+                    <th>Event Type</th>
+                    <th>District</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Admin View: Announcements / Broadcasts -->
+          <div class="admin-sub-view" id="admin-announcements">
+            <div class="admin-view-header">
+              <h3>Broadcast Instant Announcements</h3>
+              <p class="muted-text">Send news updates to college student dashboards in selected districts.</p>
+            </div>
+            
+            <div class="glass-card max-width-md">
+              <form id="admin-broadcast-form">
+                <div class="form-grid">
+                  <div class="form-group col-full">
+                    <label for="broad-title">Broadcast Title</label>
+                    <input type="text" id="broad-title" placeholder="E.g., Placement Drive Postponed" required>
+                  </div>
+                  <div class="form-group col-full">
+                    <label for="broad-content">Announcement Content Detail</label>
+                    <textarea id="broad-content" rows="5" placeholder="Detail description of message here..." required></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="broad-type">Broadcast Type</label>
+                    <select id="broad-type">
+                      <option value="General">General News</option>
+                      <option value="Academics">Academic Updates</option>
+                      <option value="Transport">College Transport</option>
+                      <option value="Urgent">⚠️ Urgent Alerts</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="broad-district">Target District (Audience)</label>
+                    <select id="broad-district">
+                      <option value="All">All Districts</option>
+                      <option value="Chennai">Chennai Only</option>
+                      <option value="Coimbatore">Coimbatore Only</option>
+                      <option value="Madurai">Madurai Only</option>
+                      <option value="Salem">Salem Only</option>
+                      <option value="Erode">Erode Only</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn-primary col-full"><i class="fa-solid fa-bullhorn"></i> Broadcast Announcement</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER VIEW / STATIC PAGES -->
+    <section id="faq-view" class="view-section hidden" data-reveal>
+      <div class="page-title-banner">
+        <h2>Frequently Asked Questions</h2>
+        <p>Common questions about the Student Hub platform and college operations.</p>
+      </div>
+      <div class="glass-card faq-container">
+        <!-- FAQ items injected -->
+      </div>
+    </section>
+
+    <section id="about-view" class="view-section hidden" data-reveal>
+      <div class="page-title-banner">
+        <h2>About Student Hub</h2>
+        <p>A unified portal simplifying campus information discovery.</p>
+      </div>
+      <div class="glass-card rich-text-card">
+        <h3>Our Mission</h3>
+        <p>Students face significant administrative overhead when searching for opportunities (internships, placements, scholarship applications, and certifications) across countless separate college websites. Student Hub aggregates these resources into one central dashboard, optimized by real-time skill alignment matching and localized district filters.</p>
+        
+        <h3>The Architecture</h3>
+        <p>Built with express servers, Mongoose schema controllers, and custom client side routing configurations, Student Hub offers quick response rates and modern styles.</p>
+      </div>
+    </section>
+
+    <section id="contact-view" class="view-section hidden" data-reveal>
+      <div class="page-title-banner">
+        <h2>Contact Platform Support</h2>
+        <p>Have issues with resume templates or student logins? Reach out to college web admins.</p>
+      </div>
+      <div class="glass-card max-width-md">
+        <form id="contact-support-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="john@email.com" required>
+            </div>
+            <div class="form-group col-full">
+              <label>Subject Issue</label>
+              <input type="text" placeholder="E.g., Error logging in or dashboard crash" required>
+            </div>
+            <div class="form-group col-full">
+              <label>Detailed Message</label>
+              <textarea rows="4" placeholder="Detail your query..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary col-full">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- AUTHENTICATION DIALOG / MODAL -->
+
+
+
+  <!-- CRUD DYNAMIC CREATOR MODAL (ADMIN ONLY) -->
+  <div class="modal-backdrop hidden" id="crud-modal">
+    <div class="modal-card glass-card">
+      <button class="modal-close-btn" id="crud-modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="crud-modal-title">Add/Edit Details</h3>
+      <form id="crud-form" class="form-grid pad-top-md">
+        <!-- Dynamically generated fields go here -->
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING AI ASSISTANT CHATBOT -->
+  <div class="chatbot-floating-trigger" id="chat-trigger">
+    <i class="fa-solid fa-comment-dots"></i>
+    <span class="trigger-tooltip">Ask Student AI Assistant</span>
+  </div>
+
+  <div class="chatbot-window glass-card hidden" id="chat-window">
+    <div class="chat-header">
+      <div class="bot-info">
+        <i class="fa-solid fa-robot bot-icon"></i>
+        <div>
+          <h4>Student AI Assistant</h4>
+          <span class="status-online">Online recommendations</span>
+        </div>
+      </div>
+      <button class="chat-close-btn" id="chat-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <div class="chat-messages" id="chat-messages-container">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">
+          Hello! I am your AI Assistant. 🎓 I can search the Student Hub to recommend scholarships, free courses, jobs, or college bus schedules matching your profile!
+        </div>
+      </div>
+      <!-- Injected dynamically -->
+    </div>
+
+    <!-- Quick prompt chips -->
+    <div class="chat-chips-scroll">
+      <div class="chat-quick-chips" id="chatbot-chips">
+        <button class="chip-prompt">Recommend for me</button>
+        <button class="chip-prompt">Show Government Scholarships</button>
+        <button class="chip-prompt">Suggest free courses</button>
+        <button class="chip-prompt">Check bus routes</button>
+        <button class="chip-prompt">FAQ: Resume Builder</button>
+      </div>
+    </div>
+
+    <form class="chat-input-bar" id="chat-send-form">
+      <input type="text" id="chat-input" placeholder="Ask about scholarships, jobs, courses..." autocomplete="off">
+      <button type="submit" class="btn-chat-send"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS CENTER -->
+  <div class="toast-container" id="toast-wrapper"></div>
+
+  <!-- FOOTER -->
+  <footer class="app-footer no-print">
+    <!-- Wave Divider -->
+    <div class="footer-wave">
+      <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,30 C360,60 1080,0 1440,30 L1440,0 L0,0 Z" fill="var(--bg-primary)" />
+      </svg>
+    </div>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Student<span class="logo-accent">Hub</span></h4>
+          <p>A centralized resources repository assisting Tamil Nadu college students search local placements, certifications, transportation metrics and university hackathons.</p>
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation Links</h4>
+          <ul>
+            <li><a href="#about" onclick="window.location.hash='#about'">About Portal</a></li>
+            <li><a href="#courses" onclick="window.location.hash='#courses'">Skills Directory</a></li>
+            <li><a href="#scholarships" onclick="window.location.hash='#scholarships'">Scholarship Grants</a></li>
+            <li><a href="#events" onclick="window.location.hash='#events'">Symposium & Hacks</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support & Help</h4>
+          <ul>
+            <li><a href="#faq" onclick="window.location.hash='#faq'">Platform FAQs</a></li>
+            <li><a href="#contact" onclick="window.location.hash='#contact'">Contact Support</a></li>
+            <li><a href="#resume" onclick="window.location.hash='#resume'">Resume Builder</a></li>
+            <li class="admin-only hidden"><a href="#admin" onclick="window.location.hash='#admin'">Admin Control</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-copyright">
+        <p>&copy; 2026 StudentHub — Empowering Tamil Nadu University Students · Built with ❤️ for Academic Excellence</p>
+      </div>
+    </div><!-- /footer-inner -->
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- AUTH MODAL (Login / Register / Forgot Password)             -->
+  <!-- ============================================================ -->
+  <div class="auth-modal-overlay hidden" id="auth-modal">
+    <div class="auth-modal-card">
+
+      <!-- Close button -->
+      <button class="auth-modal-close" id="auth-modal-close" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Branding -->
+      <div class="auth-modal-brand">
+        <i class="fa-solid fa-graduation-cap auth-brand-icon"></i>
+        <span class="logo-text">Student<span class="logo-accent">Hub</span></span>
+      </div>
+
+      <!-- Tab switcher -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login">Login</button>
+        <button class="auth-tab" id="tab-register">Register</button>
+      </div>
+
+      <!-- ── LOGIN FORM ── -->
+      <form class="auth-form" id="login-form">
+        <div class="auth-form-group">
+          <label for="login-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+          <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="username">
+        </div>
+        <div class="auth-form-group">
+          <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+            <button type="button" class="pwd-toggle" data-target="login-password" aria-label="Toggle password visibility">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="auth-forgot-row">
+          <button type="button" class="link-btn" id="btn-forgot-password-trigger">Forgot password?</button>
+        </div>
+        <button type="submit" class="btn-auth-submit">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+        <p class="auth-switch-text">Don't have an account?
+          <button type="button" class="link-btn" id="to-register-link">Create one</button>
+        </p>
+      </form>
+
+      <!-- ── REGISTER FORM ── -->
+      <form class="auth-form hidden" id="register-form">
+        <div class="auth-form-group">
+          <label for="reg-name"><i class="fa-solid fa-user"></i> Full Name</label>
+          <input type="text" id="reg-name" placeholder="Your full name" required>
+        </div>
+        <div class="auth-form-group">
+          <label for="reg-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+          <input type="email" id="reg-email" placeholder="you@example.com" required autocomplete="username">
+        </div>
+        <div class="auth-form-group">
+          <label for="reg-password"><i class="fa-solid fa-lock"></i> Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="reg-password" placeholder="Min. 8 characters" required autocomplete="new-password">
+            <button type="button" class="pwd-toggle" data-target="reg-password" aria-label="Toggle password visibility">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="auth-form-group">
+          <label for="reg-role"><i class="fa-solid fa-user-tag"></i> Account Type</label>
+          <select id="reg-role" required>
+            <option value="student">Student</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-auth-submit">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+        <p class="auth-switch-text">Already have an account?
+          <button type="button" class="link-btn" id="to-login-link">Sign in</button>
+        </p>
+      </form>
+
+      <!-- ── FORGOT PASSWORD FORM ── -->
+      <form class="auth-form hidden" id="forgot-form">
+        <p class="auth-info-text">Enter your registered email to receive password reset instructions.</p>
+        <div class="auth-form-group">
+          <label for="forgot-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+          <input type="email" id="forgot-email" placeholder="you@example.com" required>
+        </div>
+        <button type="submit" class="btn-auth-submit">
+          <i class="fa-solid fa-paper-plane"></i> Send Reset Link
+        </button>
+        <div class="auth-forgot-row" style="margin-top:0.75rem;">
+          <button type="button" class="link-btn" id="btn-back-login-trigger">
+            <i class="fa-solid fa-arrow-left"></i> Back to Login
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- App Frontend Execution Files -->
+  <script src="/js/api.js"></script>
+  <script src="/js/chatbot.js"></script>
+  <script src="/js/resume.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+{
+  "users": [
+    {
+      "_id": "6vxt4zoii",
+      "createdAt": "2026-07-10T03:37:12.022Z",
+      "updatedAt": "2026-07-10T03:37:12.028Z",
+      "name": "Administrator",
+      "email": "admin@studenthub.com",
+      "password": "$2a$10$jGn7vFW0Ol7fuGcwrQ7/tufoahErZxXw4AijXthlliaCFNB4miSGe",
+      "role": "admin",
+      "profile": {
+        "department": "Administration",
+        "yearOfStudy": "Staff",
+        "skills": [
+          "Management",
+          "Coordination"
+        ],
+        "district": "Chennai",
+        "bio": "Student Hub Central Administrator",
+        "phone": "+91 99999 88888"
+      }
+    },
+    {
+      "_id": "2xkpp1by5",
+      "createdAt": "2026-07-10T03:37:12.033Z",
+      "updatedAt": "2026-07-10T03:37:12.033Z",
+      "name": "Siddharth Vasanth",
+      "email": "student@studenthub.com",
+      "password": "$2a$10$jGn7vFW0Ol7fuGcwrQ7/tueBLyvCICJ.AfXaDmtq2281HBcN2rTcK",
+      "role": "student",
+      "profile": {
+        "department": "Computer Science & Engineering",
+        "yearOfStudy": "3rd Year",
+        "skills": [
+          "JavaScript",
+          "HTML5",
+          "CSS3",
+          "React"
+        ],
+        "district": "Chennai",
+        "bio": "Tech enthusiast studying computer science and building web apps.",
+        "phone": "+91 98765 43210"
+      },
+      "bookmarks": {
+        "jobs": [],
+        "internships": [],
+        "scholarships": [],
+        "courses": []
+      },
+      "applications": [],
+      "notifications": [
+        {
+          "title": "Welcome Siddharth!",
+          "message": "Your profile has been created successfully. Welcome to the Student Hub.",
+          "type": "General",
+          "read": false,
+          "createdAt": "2026-07-10T03:37:12.032Z"
+        }
+      ]
+    },
+    {
+      "_id": "1fy89ek7t",
+      "createdAt": "2026-07-10T04:23:28.313Z",
+      "updatedAt": "2026-07-10T04:23:28.313Z",
+      "name": "suthir M",
+      "email": "msuthir2007@gmail.com",
+      "password": "$2a$10$C/6vxQPgLgqWSf3wpMkGw.fV135Xc.kClVcf03IjHw7aGc.yqsC4C",
+      "role": "student",
+      "profile": {
+        "department": "",
+        "yearOfStudy": "",
+        "skills": [],
+        "district": "",
+        "bio": "",
+        "phone": "",
+        "resumeUrl": ""
+      },
+      "bookmarks": {
+        "jobs": [],
+        "internships": [],
+        "scholarships": [],
+        "courses": []
+      },
+      "applications": [],
+      "notifications": [
+        {
+          "title": "Welcome to Student Hub!",
+          "message": "Successfully registered. Complete your academic profile to receive optimized recommendations!",
+          "type": "General",
+          "read": false,
+          "createdAt": "2026-07-10T04:23:28.313Z"
+        }
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "0": {
+        "title": "Full Stack JavaScript Development",
+        "provider": "Udemy",
+        "description": "Learn modern web development using HTML, CSS, JavaScript, Node.js, Express, and MongoDB.",
+        "type": "Certification",
+        "duration": "42 hours",
+        "price": "₹499",
+        "skillsLearned": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "Node.js",
+          "Express",
+          "MongoDB"
+        ],
+        "rating": 4.8,
+        "imageUrl": "https://images.unsplash.com/photo-1547082299-de196ea013d6?w=600&auto=format&fit=crop&q=60"
+      },
+      "1": {
+        "title": "Introduction to Python Programming",
+        "provider": "Google Career Certificates",
+        "description": "Master the basics of Python, data structures, and object-oriented programming concepts.",
+        "type": "Free",
+        "duration": "18 hours",
+        "price": "Free",
+        "skillsLearned": [
+          "Python",
+          "Algorithm Design",
+          "Coding Logic"
+        ],
+        "rating": 4.7,
+        "imageUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=60"
+      },
+      "2": {
+        "title": "UI/UX Design Masterclass",
+        "provider": "Coursera",
+        "description": "Learn Figma, wireframing, prototyping, user research, and interface design principles.",
+        "type": "Skill Development",
+        "duration": "30 hours",
+        "price": "₹1499",
+        "skillsLearned": [
+          "Figma",
+          "Wireframing",
+          "UI/UX Design",
+          "Prototyping"
+        ],
+        "rating": 4.6,
+        "imageUrl": "https://images.unsplash.com/photo-1561070791-26c113006238?w=600&auto=format&fit=crop&q=60"
+      },
+      "3": {
+        "title": "Data Science & Machine Learning Bootcamp",
+        "provider": "Kaggle Academy",
+        "description": "Understand linear models, classifiers, data analysis with Pandas, and model training.",
+        "type": "Certification",
+        "duration": "54 hours",
+        "price": "₹899",
+        "skillsLearned": [
+          "Python",
+          "Pandas",
+          "Machine Learning",
+          "Data Analysis"
+        ],
+        "rating": 4.9,
+        "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=60"
+      },
+      "_id": "2sc63zg1h",
+      "createdAt": "2026-07-10T03:37:12.038Z",
+      "updatedAt": "2026-07-10T03:37:12.038Z"
+    }
+  ],
+  "scholarships": [
+    {
+      "0": {
+        "title": "State Merit Post-Matric Scholarship",
+        "provider": "Government of Tamil Nadu",
+        "description": "Financial assistance for backward, most backward, and minority students pursuing higher education.",
+        "amount": "₹15,000 / year",
+        "deadline": "31st Dec 2026",
+        "eligibility": "Annual income below 2.5 Lakhs, 75%+ GPA in current semester",
+        "type": "Government",
+        "district": "Chennai",
+        "link": "https://www.scholarships.gov.in"
+      },
+      "1": {
+        "title": "National Talent Search Scholarship (NTSS)",
+        "provider": "Ministry of Education, Government of India",
+        "description": "Central scholarship supporting undergraduate and postgraduate educational fees for talented students.",
+        "amount": "₹24,000 / year",
+        "deadline": "15th Nov 2026",
+        "eligibility": "Cleared national talent exam, open for all districts",
+        "type": "Government",
+        "district": "All",
+        "link": "https://www.scholarships.gov.in"
+      },
+      "2": {
+        "title": "Reliance Foundation Undergrad Scholarship",
+        "provider": "Reliance Foundation",
+        "description": "A prestigious merit-cum-means scholarship aiming to support undergraduate study fields in India.",
+        "amount": "₹2,00,000 total",
+        "deadline": "30th Oct 2026",
+        "eligibility": "Enrollment in full-time UG course, household income < 15 Lakhs",
+        "type": "Private",
+        "district": "Coimbatore",
+        "link": "https://www.reliancefoundation.org"
+      },
+      "3": {
+        "title": "Adobe Women-in-Technology Scholarship",
+        "provider": "Adobe India",
+        "description": "Empowering female computer science students to excel and pursue technical careers.",
+        "amount": "₹1,50,000 + Internship opportunity",
+        "deadline": "20th Sep 2026",
+        "eligibility": "Female students enrolled in 3rd/4th year B.E./B.Tech CSE/IT",
+        "type": "Private",
+        "district": "All",
+        "link": "https://www.adobe.com/careers"
+      },
+      "_id": "tm32akpl4",
+      "createdAt": "2026-07-10T03:37:12.044Z",
+      "updatedAt": "2026-07-10T03:37:12.044Z"
+    }
+  ],
+  "jobs": [
+    {
+      "0": {
+        "title": "Junior Web Developer",
+        "company": "Zoho Corporation",
+        "description": "Looking for a passionate junior developer to join our core applications group. Key responsibilities include fixing bugs and writing clean JavaScript code.",
+        "type": "Full-time",
+        "district": "Chennai",
+        "location": "Estancia IT Park, Chennai",
+        "salary": "₹6,50,000 / annum",
+        "skillsRequired": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "React"
+        ],
+        "link": "https://www.zoho.com/careers"
+      },
+      "1": {
+        "title": "Python Analyst (Placements)",
+        "company": "Cognizant Technology Solutions",
+        "description": "Entry-level analyst position. Excellent opportunity for college graduates. Training will be provided in advanced python scripting.",
+        "type": "Campus Placement",
+        "district": "Coimbatore",
+        "location": "CHIL IT Park, Coimbatore",
+        "salary": "₹4,20,000 / annum",
+        "skillsRequired": [
+          "Python",
+          "SQL",
+          "Coding Logic"
+        ],
+        "link": "https://careers.cognizant.com"
+      },
+      "2": {
+        "title": "Junior QA Engineer",
+        "company": "Freshworks Inc.",
+        "description": "Review product designs, write test scenarios, and execute system level integration tests.",
+        "type": "Full-time",
+        "district": "Madurai",
+        "location": "Madurai Office / Hybrid",
+        "salary": "₹5,50,000 / annum",
+        "skillsRequired": [
+          "Manual Testing",
+          "JavaScript",
+          "Selenium"
+        ],
+        "link": "https://www.freshworks.com/careers"
+      },
+      "3": {
+        "title": "Part-Time Web Coordinator",
+        "company": "Apex Digital Agency",
+        "description": "Manage website content edits and update portal layouts. Flexible working hours suited for college students.",
+        "type": "Part-time",
+        "district": "Salem",
+        "location": "Salem Hub Office",
+        "salary": "₹12,000 / month",
+        "skillsRequired": [
+          "HTML5",
+          "CSS3",
+          "WordPress"
+        ],
+        "link": "https://www.apexagency.com"
+      },
+      "_id": "cgha2qngq",
+      "createdAt": "2026-07-10T03:37:12.054Z",
+      "updatedAt": "2026-07-10T03:37:12.054Z"
+    }
+  ],
+  "internships": [
+    {
+      "0": {
+        "title": "UI/UX Design Intern",
+        "company": "Intellect Design Arena",
+        "description": "Assist product design leads in wireframing user interfaces, styling mockups, and reviewing student accessibility.",
+        "duration": "6 Months",
+        "stipend": "₹18,000 / month",
+        "district": "Chennai",
+        "location": "Siruseri SIPCOT, Chennai",
+        "skillsRequired": [
+          "Figma",
+          "UI/UX Design",
+          "Wireframing"
+        ],
+        "link": "https://www.intellectdesign.com/careers"
+      },
+      "1": {
+        "title": "Software Development Intern",
+        "company": "Bosch Engineering",
+        "description": "Work alongside firmware engineers coding IoT hardware and writing node interfaces.",
+        "duration": "3 Months",
+        "stipend": "₹22,000 / month",
+        "district": "Coimbatore",
+        "location": "Keeranatham, Coimbatore",
+        "skillsRequired": [
+          "C++",
+          "Python",
+          "IoT"
+        ],
+        "link": "https://www.bosch.in/careers"
+      },
+      "2": {
+        "title": "Social Media Marketing Intern",
+        "company": "Erode Tech Hub",
+        "description": "Run campaigns, track user engagement metrics, and draft promotional graphics for training portals.",
+        "duration": "3 Months",
+        "stipend": "₹8,000 / month",
+        "district": "Erode",
+        "location": "Perundurai Road, Erode",
+        "skillsRequired": [
+          "Digital Marketing",
+          "Canva",
+          "SEO"
+        ],
+        "link": "https://www.erodetechhub.com"
+      },
+      "_id": "gakmt0dfv",
+      "createdAt": "2026-07-10T03:37:12.059Z",
+      "updatedAt": "2026-07-10T03:37:12.059Z"
+    }
+  ],
+  "events": [
+    {
+      "0": {
+        "title": "National HackFest 2026",
+        "organizer": "Department of Computer Science",
+        "description": "A 24-hour hackathon where university students build scalable tools addressing societal challenges in education, healthcare, and transport.",
+        "type": "Hackathon",
+        "date": "18th Aug 2026",
+        "location": "College Main Auditorium",
+        "district": "Chennai",
+        "registrationLink": "https://hackfest.studenthub.com"
+      },
+      "1": {
+        "title": "Artificial Intelligence Workshop",
+        "organizer": "IEEE Student Chapter",
+        "description": "Hands-on training session covering regression models, deep learning nets, and deployment using Google Cloud tools.",
+        "type": "Workshop",
+        "date": "25th Aug 2026",
+        "location": "IT Lab Annex Room B",
+        "district": "Coimbatore",
+        "registrationLink": "https://ieee-ai.studenthub.com"
+      },
+      "2": {
+        "title": "Annual Cultural Fest - Tarang 26",
+        "organizer": "Fine Arts Club",
+        "description": "Enjoy music battles, dance face-offs, stage acts, and food stalls from across the state districts.",
+        "type": "Cultural",
+        "date": "10th Sep 2026",
+        "location": "Main Playground Grounds",
+        "district": "Chennai",
+        "registrationLink": "https://tarang.studenthub.com"
+      },
+      "_id": "xet4c2j30",
+      "createdAt": "2026-07-10T03:37:12.064Z",
+      "updatedAt": "2026-07-10T03:37:12.064Z"
+    }
+  ],
+  "announcements": [
+    {
+      "0": {
+        "title": "Semester Fee Payment Deadline Extended",
+        "content": "The deadline for paying the academic year fees has been extended to 31st July 2026 without any fine charges. Please complete payment via the online student portal.",
+        "type": "Academics",
+        "date": "7/10/2026",
+        "targetDistrict": "All"
+      },
+      "1": {
+        "title": "Bus Route B-02 (Koyambedu) Delayed Today",
+        "content": "Due to severe traffic bottlenecks near Vadapalani junction, Route B-02 is running approximately 15 minutes behind schedule. Student pickup times will be pushed accordingly.",
+        "type": "Transport",
+        "date": "7/10/2026",
+        "targetDistrict": "Chennai"
+      },
+      "2": {
+        "title": "Free Placement Training Registration",
+        "content": "Special aptitude training and mock interview bootcamps will begin next week for third-year students. Register on your dashboard application section before Thursday.",
+        "type": "General",
+        "date": "7/10/2026",
+        "targetDistrict": "All"
+      },
+      "_id": "8rj0xwwew",
+      "createdAt": "2026-07-10T03:37:12.115Z",
+      "updatedAt": "2026-07-10T03:37:12.116Z"
+    }
+  ]
+}
